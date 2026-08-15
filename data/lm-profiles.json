@@ -34,5 +34,11 @@
     "model": "google/gemma-4-E4B-it",
     "apiKey": "",
     "timeoutMs": 120000
+  },
+  "ollama": {
+    "baseUrl": "http://host.docker.internal:11434/v1",
+    "model": "llama3.1:8b",
+    "apiKey": "",
+    "timeoutMs": 120000
   }
 }

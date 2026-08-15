@@ -53,7 +53,6 @@ services:
       - api
 
   fetcher:
-    profiles: ["tools"]
     build:
       context: .
       dockerfile: docker/Dockerfile.node
@@ -73,7 +72,6 @@ services:
         condition: service_completed_successfully
 
   worker:
-    profiles: ["tools"]
     build:
       context: .
       dockerfile: docker/Dockerfile.node
@@ -82,7 +80,7 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       DATABASE_URL: postgres://marlin:marlin@postgres:5432/marlin
-      WORKER_PROFILE: ${DOCKER_WORKER_PROFILE:-docker-g4-4b}
+      WORKER_PROFILE: ${DOCKER_WORKER_PROFILE:-ollama}
       CATALOG_POLICY: ${CATALOG_POLICY:-v1-simple}
       WORKER_POLL_MS: ${WORKER_POLL_MS:-200}
       MAX_SUBDOMAINS_PER_APEX: ${MAX_SUBDOMAINS_PER_APEX:-100}
@@ -91,7 +89,6 @@ services:
         condition: service_completed_successfully
 
   steward:
-    profiles: ["tools"]
     build:
       context: .
       dockerfile: docker/Dockerfile.node
@@ -100,7 +97,7 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       DATABASE_URL: postgres://marlin:marlin@postgres:5432/marlin
-      WORKER_PROFILE: ${DOCKER_WORKER_PROFILE:-docker-g4-4b}
+      WORKER_PROFILE: ${DOCKER_WORKER_PROFILE:-ollama}
       STEWARD_POLICY: ${STEWARD_POLICY:-v1-simple}
       STEWARD_POLL_MS: ${STEWARD_POLL_MS:-60000}
       STEWARD_BATCH: ${STEWARD_BATCH:-10}
@@ -110,7 +107,6 @@ services:
         condition: service_completed_successfully
 
   spider:
-    profiles: ["tools"]
     build:
       context: .
       dockerfile: docker/Dockerfile.node
