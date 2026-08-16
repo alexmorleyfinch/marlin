@@ -3,22 +3,42 @@
 # English-TLD hosts only. Restart not required for ingest (seed priority).
 
 # already-known small web
-neocities.org
-nekoweb.org
-tilde.club
-tilde.town
-bearblog.dev
-write.as
-100r.co
-xxiivv.com
-indieblog.page
-websites.cool
-indieweb.org
-yesterweb.org
-melonland.net
-wiby.me
-hotlinewebring.club
-webring.org
+# neocities.org
+# nekoweb.org
+# tilde.club
+# tilde.town
+# bearblog.dev
+# write.as
+# 100r.co
+# xxiivv.com
+# indieblog.page
+# websites.cool
+# indieweb.org
+# yesterweb.org
+# melonland.net
+# wiby.me
+# hotlinewebring.club
+# webring.org
+
+# --- Psycho acoustics (3 verified) ---
+aes.org
+asa.org
+acoustics.org
+
+# --- Live audio (3 verified) ---
+prosoundweb.com
+gearspace.com
+sounddevices.com
+
+# --- Selfhosting (5 verified) ---
+selfhosted.show
+awesome-selfhosted.net
+selfh.st
+selfhosted.blog
+selfhost.cloud
+
+# --- Dutch ---
+tweakers.nl
 
 # fandom graph (supplement — fanlistings, not the main goal)
 thefanlistings.org
