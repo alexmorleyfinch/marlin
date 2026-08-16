@@ -1,11 +1,36 @@
 # Small test list — one hostname per line
-neocities.org
-tilde.club
-tilde.town
-bearblog.dev
-write.as
-100r.co
-xxiivv.com
-merveilles.town
-indieblog.page
-websites.cool
+# neocities.org
+# tilde.club
+# tilde.town
+# bearblog.dev
+# write.as
+# 100r.co
+# xxiivv.com
+# merveilles.town
+# indieblog.page
+# websites.cool
+
+# Smoke-test ingest list — one hostname per line.
+# Focus: psycho acoustics, live audio, selfhosting.
+# All entries below were HTTP-verified before writing (200/301/302/403 = real site;
+# 000/DNS-FAIL = dead and excluded). Replace / trim / extend with your real list.
+
+# --- Psycho acoustics (3 verified) ---
+aes.org
+asa.org
+acoustics.org
+
+# --- Live audio (3 verified) ---
+prosoundweb.com
+gearspace.com
+sounddevices.com
+
+# --- Selfhosting (5 verified) ---
+selfhosted.show
+awesome-selfhosted.net
+selfh.st
+selfhosted.blog
+selfhost.cloud
+
+# --- Dutch ---
+tweakers.nl
