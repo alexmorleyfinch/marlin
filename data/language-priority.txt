@@ -8,5 +8,6 @@
 # default → any other language code (still crawled, just later)
 
 en 0
+nl 0
 mul -10
 default -50
