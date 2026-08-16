@@ -80,7 +80,7 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       DATABASE_URL: postgres://marlin:marlin@postgres:5432/marlin
-      WORKER_PROFILE: ${DOCKER_WORKER_PROFILE:-ollama}
+      WORKER_PROFILE: ${WORKER_PROFILE:-solar}
       CATALOG_POLICY: ${CATALOG_POLICY:-v1-simple}
       WORKER_POLL_MS: ${WORKER_POLL_MS:-200}
       MAX_SUBDOMAINS_PER_APEX: ${MAX_SUBDOMAINS_PER_APEX:-100}
@@ -97,30 +97,10 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       DATABASE_URL: postgres://marlin:marlin@postgres:5432/marlin
-      WORKER_PROFILE: ${DOCKER_WORKER_PROFILE:-ollama}
+      WORKER_PROFILE: ${WORKER_PROFILE:-solar}
       STEWARD_POLICY: ${STEWARD_POLICY:-v1-simple}
       STEWARD_POLL_MS: ${STEWARD_POLL_MS:-60000}
       STEWARD_BATCH: ${STEWARD_BATCH:-10}
-      MAX_SUBDOMAINS_PER_APEX: ${MAX_SUBDOMAINS_PER_APEX:-100}
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
-
-  spider:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile.node
-    command: ["node", "--import", "tsx", "apps/spider/src/index.ts"]
-    environment:
-      DATABASE_URL: postgres://marlin:marlin@postgres:5432/marlin
-      SPIDER_SEEDS: ${SPIDER_SEEDS:-https://example.com}
-      SPIDER_MAX_DEPTH: ${SPIDER_MAX_DEPTH:-1}
-      SPIDER_MAX_HOSTS: ${SPIDER_MAX_HOSTS:-50}
-      SPIDER_CONCURRENCY: ${SPIDER_CONCURRENCY:-4}
-      SPIDER_DELAY_MS: ${SPIDER_DELAY_MS:-500}
-      SPIDER_FROM_QUEUE: ${SPIDER_FROM_QUEUE:-false}
-      FETCH_TIMEOUT_MS: ${FETCH_TIMEOUT_MS:-15000}
-      FETCH_USER_AGENT: ${FETCH_USER_AGENT:-MarlinPersonalIndex/0.1}
       MAX_SUBDOMAINS_PER_APEX: ${MAX_SUBDOMAINS_PER_APEX:-100}
     depends_on:
       migrate:

@@ -26,5 +26,9 @@
   "ollama": {
     "lm": "ollama",
     "concurrency": 4
+  },
+  "solar": {
+    "lm": "solar",
+    "concurrency": 4
   }
 }

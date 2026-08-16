@@ -40,5 +40,11 @@
     "model": "llama3.1:8b",
     "apiKey": "",
     "timeoutMs": 120000
+  },
+  "solar": {
+    "baseUrl": "https://inference-api.nousresearch.com/v1",
+    "model": "solar-pro4:free",
+    "apiKey": "sk-nous-J6b5zluEYvTbfOse8F49uJDzX3vu1e49",
+    "timeoutMs": 120000
   }
 }
