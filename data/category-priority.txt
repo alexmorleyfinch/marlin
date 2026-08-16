@@ -15,6 +15,10 @@
 seed 50
 default 0
 
+audio 50
+acoustics 50
+selfhost 50
+
 # makers — a person or small crew shipping a thing
 portfolio 40
 art-portfolio 40
@@ -36,6 +40,7 @@ software 24
 magazine 22
 music-blog 22
 wiki 22
+
 # forumotion-style spam boards were riding +22 into B2B mills
 forum -12
 radio 20
