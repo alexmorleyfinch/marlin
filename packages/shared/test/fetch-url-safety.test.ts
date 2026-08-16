@@ -41,6 +41,18 @@ describe("isNonPublicIp", () => {
     assert.equal(isNonPublicIp("::ffff:127.0.0.1"), true);
     assert.equal(isNonPublicIp("::ffff:192.168.1.1"), true);
   });
+
+  it("flags IPv6 transition addresses that embed private IPv4", () => {
+    // NAT64 well-known prefix 64:ff9b::/96
+    assert.equal(isNonPublicIp("64:ff9b::7f00:1"), true); // 127.0.0.1
+    assert.equal(isNonPublicIp("64:ff9b::a9fe:a9fe"), true); // 169.254.169.254
+    assert.equal(isNonPublicIp("64:ff9b::0a00:1"), true); // 10.0.0.1
+    // IPv4-compatible ::/96 (deprecated)
+    assert.equal(isNonPublicIp("::7f00:1"), true); // 127.0.0.1
+    assert.equal(isNonPublicIp("::c0a8:1"), true); // 192.168.0.1
+    // a NAT64-wrapped public address is still allowed
+    assert.equal(isNonPublicIp("64:ff9b::808:808"), false); // 8.8.8.8
+  });
 });
 
 describe("assertSafeFetchUrl", () => {

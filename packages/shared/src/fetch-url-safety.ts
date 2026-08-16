@@ -75,6 +75,19 @@ function isNonPublicIpv6(ip: string): boolean {
   ) {
     return isNonPublicIpv4(`${buf[12]}.${buf[13]}.${buf[14]}.${buf[15]}`);
   }
+  // NAT64 well-known prefix 64:ff9b::/96 embeds an IPv4 in the low 32 bits;
+  // a NAT64 gateway would translate 64:ff9b::7f00:1 to 127.0.0.1.
+  if (
+    buf[0] === 0x00 && buf[1] === 0x64 && buf[2] === 0xff && buf[3] === 0x9b &&
+    buf.slice(4, 12).every((b) => b === 0)
+  ) {
+    return isNonPublicIpv4(`${buf[12]}.${buf[13]}.${buf[14]}.${buf[15]}`);
+  }
+  // IPv4-compatible ::x.x.x.x (deprecated, ::/96) also carries an IPv4 in the
+  // low 32 bits. ::, ::1 and ::ffff: forms are already handled above.
+  if (buf.slice(0, 12).every((b) => b === 0)) {
+    return isNonPublicIpv4(`${buf[12]}.${buf[13]}.${buf[14]}.${buf[15]}`);
+  }
   return false;
 }
 
